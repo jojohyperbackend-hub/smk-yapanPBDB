@@ -162,3 +162,17 @@ footer {
     background-color: var(--primary-color);
     margin-top: auto;
 }
+
+/* ===== UTILITIES ===== */
+.ls-1 {
+    letter-spacing: 1px;
+}
+
+.hover-scale {
+    transition: transform 0.3s;
+    display: inline-block;
+}
+
+.hover-scale:hover {
+    transform: scale(1.2);
+}

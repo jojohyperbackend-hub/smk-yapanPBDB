@@ -15,10 +15,10 @@
     <!-- Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body data-bs-spy="scroll" data-bs-target="#navbar-scroll" data-bs-offset="80" tabindex="0">
 
 <!-- ================= NAVBAR ================= -->
-<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="navbar-scroll">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center" href="#">
       <img src="assets/img/logo-sekolah.png" alt="Logo" width="40" class="me-2">
@@ -30,7 +30,7 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
-          <a class="nav-link active" href="#">Beranda</a>
+          <a class="nav-link" href="#home" onclick="window.scrollTo(0,0)">Beranda</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#jurusan">Jurusan</a>
@@ -50,7 +50,7 @@
 </nav>
 
 <!-- ================= HERO ================= -->
-<section class="hero-section d-flex align-items-center">
+<section class="hero-section d-flex align-items-center" id="home">
     <div class="container">
         <div class="row align-items-center flex-column-reverse flex-lg-row">
             <div class="col-lg-6 text-center text-lg-start">
@@ -154,9 +154,72 @@
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer class="text-white py-4" style="background-color: var(--primary-color);">
-    <div class="container text-center">
-        <p class="mb-0">© 2025 SMK Pawyatan Daha 3 Kediri</p>
+<footer class="text-white pt-5 pb-4" style="background-color: var(--primary-color);">
+    <div class="container">
+        <div class="row">
+            <!-- Col 1: Tentang (Wide) -->
+            <div class="col-lg-4 mb-4 mb-lg-0">
+                <h5 class="text-uppercase fw-bold mb-3 ls-1">Tentang</h5>
+                <p class="small text-white-50">
+                    SMKS PAWYATAN DAHA 3 adalah Sekolah Menengah Kejuruan unggulan yang siap mencetak lulusan kompeten, berkarakter, dan siap bersaing di dunia kerja maupun industri.
+                </p>
+            </div>
+
+            <!-- Col 2: Jelajahi (Narrow) -->
+            <div class="col-lg-2 mb-4 mb-lg-0">
+                <h5 class="text-uppercase fw-bold mb-3 ls-1">Jelajahi</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="#home" class="text-white-50 text-decoration-none hover-scale">Beranda</a></li>
+                    <li class="mb-2"><a href="#jurusan" class="text-white-50 text-decoration-none hover-scale">Program Keahlian</a></li>
+                    <li class="mb-2"><a href="#alur" class="text-white-50 text-decoration-none hover-scale">Alur Pendaftaran</a></li>
+                    <li class="mb-2"><a href="auth/login.php" class="text-white-50 text-decoration-none hover-scale">Login Siswa</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Profile (Medium) -->
+            <div class="col-lg-3 mb-4 mb-lg-0">
+                <h5 class="text-uppercase fw-bold mb-3 ls-1">Profile</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-3">
+                        <a href="mailto:smkdaha3kdr@gmail.com" class="text-white text-decoration-none">
+                            <i class="fas fa-envelope me-2"></i> smkdaha3kdr@gmail.com
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="https://maps.google.com/?q=SMK+Pawyatan+Daha+3+Kediri" target="_blank" class="text-white text-decoration-none">
+                            <i class="fas fa-map-marker-alt me-2"></i> Jalan Soekarno Hatta No 49B Sukorejo
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <span class="text-white">
+                            <i class="fas fa-phone me-2"></i> +62 819-5742-6224
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Social (Medium) -->
+            <div class="col-lg-3">
+                <h5 class="text-uppercase fw-bold mb-3 ls-1">Social</h5>
+                <div class="d-flex flex-column gap-2">
+                    <a href="https://www.tiktok.com/@pandaga_kediri" target="_blank" class="text-white text-decoration-none hover-scale">
+                        <i class="fab fa-tiktok me-2" style="width: 20px;"></i> Tiktok
+                    </a>
+                    <a href="https://www.youtube.com/@smkpawyatandaha-3kedirioff464" target="_blank" class="text-white text-decoration-none hover-scale">
+                        <i class="fab fa-youtube me-2" style="width: 20px;"></i> Youtube
+                    </a>
+                    <a href="https://www.instagram.com/pandaga_kediri/" target="_blank" class="text-white text-decoration-none hover-scale">
+                        <i class="fab fa-instagram me-2" style="width: 20px;"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
+        
+        <div class="text-center small text-white-50">
+            <p class="mb-0">© 2025 SMK Pawyatan Daha 3 Kediri. All rights reserved.</p>
+        </div>
     </div>
 </footer>
 
@@ -167,3 +230,19 @@
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Force scroll to top on reload to prevent jumping to sections
+    if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+    } else {
+        window.onbeforeunload = function () {
+            window.scrollTo(0, 0);
+        }
+    }
+
+    window.onload = function() {
+        // Clear hash from URL without refreshing
+        history.replaceState(null, null, ' ');
+        window.scrollTo(0, 0);
+    };
+</script>
