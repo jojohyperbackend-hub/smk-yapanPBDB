@@ -1,234 +1,164 @@
 /* ===== GLOBAL ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #023047;
+    --secondary-color: #219ebc;
+    --accent-color: #ffb703;
+    --light-bg: #f7f9fc;
 }
 
 body {
-    background: #f7f9fc;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
     overflow-x: hidden;
 }
 
-/* ===== NAVBAR ===== */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 70px; /* TINGGI PASTI */
-    padding: 0 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+/* ===== NAVBAR CUSTOM ===== */
+/* Only target our custom class, leave .navbar alone for Bootstrap */
+.navbar-custom {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 0;
+    /* Let Bootstrap handle width */
 }
 
-.nav-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.navbar-brand span {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 18px;
 }
 
-.nav-left img {
-    width: 45px;
-}
-
-.nav-left span {
-    font-weight: 600;
-    font-size: 14px;
-    color: #023047;
-}
-
-.menu-btn {
-    font-size: 26px;
-    cursor: pointer;
-    color: #023047;
-}
-
-/* ===== SIDEBAR ===== */
-.sidebar {
-    position: fixed;
-    top: 70px; /* di bawah navbar */
-    right: -260px;
-    width: 230px;
-    background: rgba(2, 48, 71, 0.95);
-    backdrop-filter: blur(10px);
-    border-radius: 15px 0 0 15px;
-    box-shadow: -5px 10px 25px rgba(0,0,0,0.25);
-    transition: 0.4s ease;
-    padding: 25px 20px;
-    z-index: 999;
-}
-
-.sidebar ul {
-    list-style: none;
-    padding: 20px;
-}
-
-.sidebar ul li {
-    margin-bottom: 20px;
-}
-
-.sidebar ul li a {
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-}
-
-.sidebar.show {
-    right: 0;
-}
-
-.close-btn {
-    color: white;
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.menu-item {
-    color: #fff;
-    padding: 12px 18px;
-    display: block;
-    border-radius: 8px;
+/* Nav Links */
+.navbar-custom .nav-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    margin: 0 10px;
     transition: 0.3s;
 }
 
-.menu-item:hover {
-    background: rgba(255,255,255,0.1);
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    color: var(--secondary-color);
 }
 
-.menu-item.active {
-    background: #e63946; /* MERAH */
-    color: #fff;
-    font-weight: bold;
+/* Custom Button */
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    border-radius: 50px;
+    padding: 10px 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary-custom:hover {
+    background-color: #001d2d;
+    border-color: #001d2d;
+    color: white;
 }
 
 /* ===== HERO ===== */
-.hero {
-    margin-top: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 50px;
-    padding: 60px;
-    background: linear-gradient(135deg, #ffb703, #219ebc);
+.hero-section {
+    background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
     color: white;
+    padding: 100px 0 80px;
+    border-radius: 0 0 50px 50px;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
 }
 
-.hero-image img {
-    width: 360px;
+.hero-img {
     animation: float 3s ease-in-out infinite;
 }
 
-.hero-text {
-    margin-top: -20px;
-}
-
-.hero-text h1 {
-    font-size: 22px;
-}
-
-.hero-text h2 {
-    font-size: 70px;
-    font-weight: 700;
-}
-
-.hero-text p {
-    margin-top: 10px;
-}
-
-.btn-daftar {
+.section-title {
+    position: relative;
     display: inline-block;
-    margin-top: 25px;
-    padding: 14px 30px;
-    background: #023047;
-    color: white;
-    border-radius: 30px;
-    text-decoration: none;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-color);
 }
 
 /* ===== ANIMASI ===== */
 @keyframes float {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-    100% { transform: translateY(0); }
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
 }
 
-/* ===== JURUSAN ===== */
-.jurusan {
-    padding: 60px;
-    text-align: center;
+/* ===== CARDS ===== */
+.card-custom {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
 }
 
-.jurusan-box {
+.card-custom:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== AUTH PAGES ===== */
+.auth-bg {
+    background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
+    align-items: center;
+    padding: 20px;
 }
 
-.card {
-    background: white;
-    padding: 30px;
-    width: 180px;
-    border-radius: 18px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1050;
+    /* Bootstrap modal is 1055, navbar 1030 */
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.wa-float:hover {
+    background-color: #128c7e;
+    color: white;
+    transform: scale(1.1);
 }
 
 /* ===== FOOTER ===== */
 footer {
-    background: #023047;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-
-/* ===== WHATSAPP ===== */
-.wa-float {
-    position: fixed;
-    bottom: 135px;
-    right: 10px;
-    width: 55px;
-    height: 55px;
-    background: #25d366;
-    color: white;
-    font-size: 26px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-    z-index: 999;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.35);
-    transition: 0.3s;
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 40px 20px;
-    }
-
-    .hero-image img {
-        width: 260px;
-    }
-
-    .hero-text h2 {
-        font-size: 48px;
-    }
-
-    .sidebar {
-        width: 100%;
-        right: -100%;
-    }
+    background-color: var(--primary-color);
+    margin-top: auto;
 }

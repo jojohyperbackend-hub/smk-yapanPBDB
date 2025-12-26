@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/index.css">
 
     <!-- Font -->
@@ -17,98 +18,146 @@
 <body>
 
 <!-- ================= NAVBAR ================= -->
-<header class="navbar">
-    <div class="nav-left">
-        <img src="assets/img/logo-sekolah.png" alt="Logo">
-        <span>SMK PAWYATAN DAHA 3 KEDIRI</span>
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="assets/img/logo-sekolah.png" alt="Logo" width="40" class="me-2">
+      <span>SMK PAWYATAN DAHA 3 KEDIRI</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#jurusan">Jurusan</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#alur">Alur</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="auth/login.php">Login</a>
+        </li>
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <a class="btn btn-primary-custom px-4" href="auth/register.php">Daftar PPDB</a>
+        </li>
+      </ul>
     </div>
-
-    <div class="menu-btn" id="menuBtn">
-        <i class="fas fa-bars"></i>
-    </div>
-</header>
-
-<!-- ================= SIDEBAR ================= -->
-<div class="sidebar" id="sidebar">
-    <i class="fas fa-times close-btn" id="closeBtn"></i>
-    <ul>
-        <li><a href="#" class="menu-item active">Beranda</a></li>
-        <li><a href="#" class="menu-item">Jurusan</a></li>
-        <li><a href="auth/login/login.php" class="menu-item">Login</a></li>
-        <li><a href="auth/daftar/daftar.php" class="menu-item">Daftar PPDB</a></li>
-    </ul>
-</div>
+  </div>
+</nav>
 
 <!-- ================= HERO ================= -->
-<section class="hero">
-
-    <!-- POSTER / GAMBAR -->
-    <div class="hero-image">
-        <img src="assets/img/poster.jpg" alt="Poster SPMB">
-    </div>
-
-    <!-- TEKS -->
-    <div class="hero-text">
-        <h1>TELAH DIBUKA!</h1>
-        <h2>SPMB</h2>
-        <p>
-            Sistem Penerimaan Murid Baru<br>
-            Tahun Pelajaran <b>2025 / 2026</b>
-        </p>
-        <a href="auth/daftar/daftar.php" class="btn-daftar">Daftar Sekarang</a>
-    </div>
-
-</section>
-
-<!-- KEUNGGULAN -->
-<section class="section" id="jurusan">
-    <h2 class="section-title">Program Keahlian Unggulan</h2>
-    <div class="jurusan-grid">
-        <div class="jurusan-card">
-            <h3>RPL</h3>
-            <p>Fokus pemrograman web, aplikasi, database, dan software industri.</p>
-        </div>
-        <div class="jurusan-card">
-            <h3>TKJ</h3>
-            <p>Jaringan komputer, server, mikrotik, dan keamanan jaringan.</p>
-        </div>
-        <div class="jurusan-card">
-            <h3>MM</h3>
-            <p>Desain grafis, video editing, fotografi, dan konten digital.</p>
-        </div>
-        <div class="jurusan-card">
-            <h3>OTKP</h3>
-            <p>Administrasi perkantoran, arsip digital, dan layanan profesional.</p>
+<section class="hero-section d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center flex-column-reverse flex-lg-row">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h2 class="display-4 fw-bold mb-2">TELAH DIBUKA!</h2>
+                <h1 class="display-3 fw-bold mb-3">SPMB</h1>
+                <p class="lead mb-4">
+                    Sistem Penerimaan Murid Baru<br>
+                    Tahun Pelajaran <b>2025 / 2026</b>
+                </p>
+                <a href="auth/register.php" class="btn btn-light text-primary fw-bold px-5 py-3 rounded-pill shadow">Daftar Sekarang</a>
+            </div>
+            <div class="col-lg-6 text-center mb-4 mb-lg-0">
+                <img src="assets/img/poster.jpg" alt="Poster PPDB" class="img-fluid hero-img w-75 rounded-4 shadow-lg">
+            </div>
         </div>
     </div>
 </section>
 
-<!-- ALUR -->
-<section class="section" id="alur">
-    <h2 class="section-title">Alur Pendaftaran</h2>
-    <div class="alur-wrapper">
-        <div class="alur-step">
-            <span>1</span>
-            <p>Daftar Online</p>
+<!-- ================= KEUNGGULAN / JURUSAN ================= -->
+<section class="py-5" id="jurusan">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold section-title" style="color: var(--primary-color);">Program Keahlian</h2>
+            <p>Pilihan jurusan terbaik untuk masa depanmu</p>
         </div>
-        <div class="alur-step">
-            <span>2</span>
-            <p>Isi Formulir</p>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-network-wired fa-3x mb-3 text-secondary"></i>
+                        <h4 class="card-title fw-bold">TKJ</h4>
+                        <p class="card-text text-muted small">Teknik Komputer & Jaringan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-pen-nib fa-3x mb-3 text-secondary"></i>
+                        <h4 class="card-title fw-bold">DKV</h4>
+                        <p class="card-text text-muted small">Desain Komunikasi Visual</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-cogs fa-3x mb-3 text-secondary"></i>
+                        <h4 class="card-title fw-bold">TPM</h4>
+                        <p class="card-text text-muted small">Teknik Pemesinan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-car fa-3x mb-3 text-secondary"></i>
+                        <h4 class="card-title fw-bold">TKR</h4>
+                        <p class="card-text text-muted small">Teknik Kendaraan Ringan</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="alur-step">
-            <span>3</span>
-            <p>Verifikasi Data</p>
+    </div>
+</section>
+
+<!-- ================= ALUR ================= -->
+<section class="py-5 bg-light" id="alur">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="color: var(--primary-color);">Alur Pendaftaran</h2>
         </div>
-        <div class="alur-step">
-            <span>4</span>
-            <p>Pengumuman</p>
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="bg-white p-4 rounded-circle shadow-sm d-inline-block d-flex align-items-center justify-content-center mx-auto" style="width: 120px; height: 120px;">
+                    <i class="fas fa-user-plus fa-2x text-primary"></i>
+                </div>
+                <h5 class="mt-3 fw-bold">1. Daftar Online</h5>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="bg-white p-4 rounded-circle shadow-sm d-inline-block d-flex align-items-center justify-content-center mx-auto" style="width: 120px; height: 120px;">
+                    <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <h5 class="mt-3 fw-bold">2. Isi Formulir</h5>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="bg-white p-4 rounded-circle shadow-sm d-inline-block d-flex align-items-center justify-content-center mx-auto" style="width: 120px; height: 120px;">
+                    <i class="fas fa-check-circle fa-2x text-primary"></i>
+                </div>
+                <h5 class="mt-3 fw-bold">3. Verifikasi Data</h5>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="bg-white p-4 rounded-circle shadow-sm d-inline-block d-flex align-items-center justify-content-center mx-auto" style="width: 120px; height: 120px;">
+                    <i class="fas fa-bullhorn fa-2x text-primary"></i>
+                </div>
+                <h5 class="mt-3 fw-bold">4. Pengumuman</h5>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer>
-    <p>© 2025 SMK Pawyatan Daha 3 Kediri</p>
+<footer class="text-white py-4" style="background-color: var(--primary-color);">
+    <div class="container text-center">
+        <p class="mb-0">© 2025 SMK Pawyatan Daha 3 Kediri</p>
+    </div>
 </footer>
 
 <!-- ================= WHATSAPP FLOAT ================= -->
@@ -116,6 +165,5 @@
     <i class="fab fa-whatsapp"></i>
 </a>
 
-<script src="assets/js/index.js"></script>
-</body>
-</html>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
