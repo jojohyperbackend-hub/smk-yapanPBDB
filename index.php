@@ -192,7 +192,7 @@
                     </li>
                     <li class="mb-3">
                         <span class="text-white">
-                            <i class="fas fa-phone me-2"></i> +62 819-5742-6224
+                            <i class="fas fa-phone me-2"></i> +62 857-3222-9557
                         </span>
                     </li>
                 </ul>
@@ -224,7 +224,7 @@
 </footer>
 
 <!-- ================= WHATSAPP FLOAT ================= -->
-<a href="https://wa.me/6281957426224" class="wa-float" target="_blank">
+<a href="https://wa.me/6285732229557" class="wa-float" target="_blank">
     <i class="fab fa-whatsapp"></i>
 </a>
 
