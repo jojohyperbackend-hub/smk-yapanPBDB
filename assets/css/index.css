@@ -29,6 +29,13 @@ body {
     font-size: 18px;
 }
 
+/* Hide school name on mobile */
+@media (max-width: 767.98px) {
+    .navbar-brand span {
+        display: none;
+    }
+}
+
 /* Nav Links */
 .navbar-custom .nav-link {
     color: var(--primary-color);

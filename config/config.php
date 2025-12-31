@@ -63,20 +63,62 @@ function autoSetupDatabase($host, $user, $pass, $dbname) {
     )";
     mysqli_query($setup_conn, $sql_users);
     
-    // 3. Buat Admin Default (Idempotent: Insert Ignore)
-    $admin_sql = "INSERT IGNORE INTO users (nama, username, password, role) VALUES 
-                  ('Administrator', 'admin', 'admin123', 'admin')";
-    mysqli_query($setup_conn, $admin_sql);
+    // 3. Buat Default Users (Admin & Test User)
+    $default_users = "INSERT IGNORE INTO users (nama, username, password, role) VALUES 
+                      ('Administrator', 'admin', 'admin', 'admin'),
+                      ('Superparid', 'parid', 'parid', 'siswa')";
+    mysqli_query($setup_conn, $default_users);
     
-    // 4. Buat Tabel Pendaftaran
+    // 4. Buat Tabel Pendaftaran dengan semua field baru
     $sql_pendaftaran = "CREATE TABLE IF NOT EXISTS pendaftaran (
         id INT AUTO_INCREMENT PRIMARY KEY,
         user_id INT NOT NULL,
+        
+        -- Identitas Peserta Didik
+        nama_lengkap VARCHAR(100) NOT NULL,
         nisn VARCHAR(20) NOT NULL,
-        asal_sekolah VARCHAR(100) NOT NULL,
+        nik VARCHAR(20) NOT NULL,
+        tempat_lahir VARCHAR(50) NOT NULL,
+        tanggal_lahir DATE NOT NULL,
+        jenis_kelamin ENUM('Laki-laki', 'Perempuan') NOT NULL,
         jurusan_pilihan VARCHAR(50) NOT NULL,
-        alamat TEXT NOT NULL,
+        agama ENUM('Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu') NOT NULL,
         no_hp VARCHAR(20) NOT NULL,
+        alamat_desa VARCHAR(100) NOT NULL,
+        rt VARCHAR(5) NOT NULL,
+        rw VARCHAR(5) NOT NULL,
+        kecamatan VARCHAR(50) NOT NULL,
+        kode_pos VARCHAR(10) NOT NULL,
+        kabupaten_kota VARCHAR(50) NOT NULL,
+        asal_sekolah VARCHAR(100) NOT NULL,
+        no_ijazah VARCHAR(50),
+        jenis_transportasi VARCHAR(50),
+        jenis_tinggal VARCHAR(50),
+        telepon_rumah VARCHAR(20),
+        no_reg_akta_lahir VARCHAR(50),
+        
+        -- Data Ayah Kandung
+        nama_ayah VARCHAR(100) NOT NULL,
+        tanggal_lahir_ayah DATE NOT NULL,
+        no_hp_ayah VARCHAR(20) NOT NULL,
+        pekerjaan_ayah VARCHAR(50) NOT NULL,
+        pendidikan_ayah VARCHAR(50) NOT NULL,
+        penghasilan_ayah VARCHAR(50) NOT NULL,
+        
+        -- Data Ibu Kandung
+        nama_ibu VARCHAR(100) NOT NULL,
+        tanggal_lahir_ibu DATE NOT NULL,
+        no_hp_ibu VARCHAR(20) NOT NULL,
+        pekerjaan_ibu VARCHAR(50) NOT NULL,
+        pendidikan_ibu VARCHAR(50) NOT NULL,
+        penghasilan_ibu VARCHAR(50) NOT NULL,
+        
+        -- Data Periodik
+        tinggi_badan INT NOT NULL,
+        berat_badan INT NOT NULL,
+        jarak_ke_sekolah DECIMAL(5,2) NOT NULL,
+        waktu_ke_sekolah INT NOT NULL,
+        
         tanggal_daftar TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     )";

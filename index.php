@@ -85,7 +85,7 @@
                     <div class="card-body">
                         <img src="assets/jurusan/TKJ.png" alt="TKJ" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">TKJ</h4>
-                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
+                        <p class="card-text text-muted small">Teknik Komputer dan Jaringan</p>
                     </div>
                 </div>
             </div>
@@ -94,7 +94,7 @@
                     <div class="card-body">
                         <img src="assets/jurusan/DKV.png" alt="DKV" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">DKV</h4>
-                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
+                        <p class="card-text text-muted small">Desain Komunikasi Visual</p>
                     </div>
                 </div>
             </div>
@@ -103,7 +103,7 @@
                     <div class="card-body">
                         <img src="assets/jurusan/TPM.png" alt="TPM" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">TPM</h4>
-                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
+                        <p class="card-text text-muted small">Teknik Pemesinan</p>
                     </div>
                 </div>
             </div>
@@ -112,7 +112,7 @@
                     <div class="card-body">
                         <img src="assets/jurusan/TKR.png" alt="TKR" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">TKR</h4>
-                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
+                        <p class="card-text text-muted small">Teknik Kendaraan Ringan</p>
                     </div>
                 </div>
             </div>
