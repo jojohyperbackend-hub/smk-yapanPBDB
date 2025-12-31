@@ -23,7 +23,7 @@
   <div class="container">
     <a class="navbar-brand d-flex align-items-center" href="#">
       <img src="assets/img/logo-sekolah.png" alt="Logo" width="40" class="me-2">
-      <span>SMK PAWYATAN DAHA 3 KEDIRI</span>
+      <span class="d-none d-lg-block">SMK PAWYATAN DAHA 3 KEDIRI</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
@@ -39,9 +39,7 @@
         <li class="nav-item">
           <a class="nav-link" href="#alur">Alur</a>
         </li>
-        <li class="nav-item">
-          <!-- <a class="nav-link" href="auth/login.php">Login</a> -->
-        </li>
+
         <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
           <a class="btn btn-primary-custom px-4" href="auth/register.php">Daftar PPDB</a>
         </li>
@@ -51,7 +49,7 @@
 </nav>
 
 <!-- ================= HERO ================= -->
-<section class="hero-section d-flex align-items-center" id="home">
+<!-- <section class="hero-section d-flex align-items-center" id="home">
     <div class="container">
         <div class="row align-items-center flex-column-reverse flex-lg-row">
             <div class="col-lg-6 text-center text-lg-start">
@@ -68,6 +66,9 @@
             </div>
         </div>
     </div>
+</section> -->
+<section class="container-fluid p-0 mb-5">
+    <img src="assets/img/banner.png" alt="Banner PPDB" class="img-fluid w-100">
 </section>
 
 <!-- ================= KEUNGGULAN / JURUSAN ================= -->
@@ -82,36 +83,36 @@
             <div class="col-md-6 col-lg-3">
                 <div class="card card-custom h-100 text-center p-4">
                     <div class="card-body">
-                        <i class="fas fa-network-wired fa-3x mb-3 text-secondary"></i>
+                        <img src="assets/jurusan/TKJ.png" alt="TKJ" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">TKJ</h4>
-                        <p class="card-text text-muted small">Teknik Komputer & Jaringan</p>
+                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="card card-custom h-100 text-center p-4">
                     <div class="card-body">
-                        <i class="fas fa-pen-nib fa-3x mb-3 text-secondary"></i>
+                        <img src="assets/jurusan/DKV.png" alt="DKV" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">DKV</h4>
-                        <p class="card-text text-muted small">Desain Komunikasi Visual</p>
+                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="card card-custom h-100 text-center p-4">
                     <div class="card-body">
-                        <i class="fas fa-cogs fa-3x mb-3 text-secondary"></i>
+                        <img src="assets/jurusan/TPM.png" alt="TPM" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">TPM</h4>
-                        <p class="card-text text-muted small">Teknik Pemesinan</p>
+                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="card card-custom h-100 text-center p-4">
                     <div class="card-body">
-                        <i class="fas fa-car fa-3x mb-3 text-secondary"></i>
+                        <img src="assets/jurusan/TKR.png" alt="TKR" class="mb-3" style="height: 80px;">
                         <h4 class="card-title fw-bold">TKR</h4>
-                        <p class="card-text text-muted small">Teknik Kendaraan Ringan</p>
+                        <p class="card-text text-muted small">(teks pending, akan kita isi nanti)</p>
                     </div>
                 </div>
             </div>
@@ -188,7 +189,7 @@
                     </li>
                     <li class="mb-3">
                         <a href="https://maps.google.com/?q=SMK+Pawyatan+Daha+3+Kediri" target="_blank" class="text-white text-decoration-none">
-                            <i class="fas fa-map-marker-alt me-2"></i> Jalan Soekarno Hatta No 49B Sukorejo
+                            <i class="fas fa-map-marker-alt me-2"></i> Jl. Soekarno Hatta No 49B Sukorejo
                         </a>
                     </li>
                     <li class="mb-3">

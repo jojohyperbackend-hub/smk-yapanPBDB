@@ -28,7 +28,7 @@ $result = mysqli_query($conn, $query);
   <div class="container-fluid px-4">
     <a class="navbar-brand d-flex align-items-center" href="#">
       <img src="../assets/img/logo-sekolah.png" alt="Logo" width="35" class="me-2">
-      <span>ADMIN PANEL PPDB</span>
+      <span>Admin Panel</span>
     </a>
     <div class="ms-auto">
         <a href="../auth/logout.php" class="btn btn-danger btn-sm">Logout</a>
