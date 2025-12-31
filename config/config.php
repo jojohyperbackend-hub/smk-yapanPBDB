@@ -55,8 +55,8 @@ function autoSetupDatabase($host, $user, $pass, $dbname) {
     // 2. Buat Tabel Users
     $sql_users = "CREATE TABLE IF NOT EXISTS users (
         id INT AUTO_INCREMENT PRIMARY KEY,
-        nama VARCHAR(100) NOT NULL,
         username VARCHAR(50) NOT NULL UNIQUE,
+        email VARCHAR(100) NOT NULL UNIQUE,
         password VARCHAR(255) NOT NULL,
         role ENUM('admin', 'siswa') DEFAULT 'siswa',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -64,9 +64,9 @@ function autoSetupDatabase($host, $user, $pass, $dbname) {
     mysqli_query($setup_conn, $sql_users);
     
     // 3. Buat Default Users (Admin & Test User)
-    $default_users = "INSERT IGNORE INTO users (nama, username, password, role) VALUES 
-                      ('Administrator', 'admin', 'admin', 'admin'),
-                      ('Superparid', 'parid', 'parid', 'siswa')";
+    $default_users = "INSERT IGNORE INTO users (username, email, password, role) VALUES 
+                      ('admin', 'admin@ppdb.sch.id', 'admin', 'admin'),
+                      ('parid', 'parid@example.com', 'parid', 'siswa')";
     mysqli_query($setup_conn, $default_users);
     
     // 4. Buat Tabel Pendaftaran dengan semua field baru

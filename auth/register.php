@@ -11,8 +11,8 @@ $error = "";
 $success = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nama = mysqli_real_escape_string($conn, $_POST['nama']);
     $username = mysqli_real_escape_string($conn, $_POST['username']);
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
 
@@ -20,16 +20,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "Konfirmasi password tidak sesuai!";
     } else {
         // Cek username
-        $check = mysqli_query($conn, "SELECT username FROM users WHERE username = '$username'");
-        if (mysqli_num_rows($check) > 0) {
+        $check_username = mysqli_query($conn, "SELECT username FROM users WHERE username = '$username'");
+        if (mysqli_num_rows($check_username) > 0) {
             $error = "Username sudah digunakan!";
         } else {
-            $sql = "INSERT INTO users (nama, username, password, role) VALUES ('$nama', '$username', '$password', 'siswa')";
-            
-            if (mysqli_query($conn, $sql)) {
-                $success = "Akun berhasil dibuat! Silakan login.";
+            // Cek email
+            $check_email = mysqli_query($conn, "SELECT email FROM users WHERE email = '$email'");
+            if (mysqli_num_rows($check_email) > 0) {
+                $error = "Email sudah digunakan!";
             } else {
-                $error = "Terjadi kesalahan: " . mysqli_error($conn);
+                $sql = "INSERT INTO users (username, email, password, role) VALUES ('$username', '$email', '$password', 'siswa')";
+                
+                if (mysqli_query($conn, $sql)) {
+                    $success = "Akun berhasil dibuat! Silakan login.";
+                } else {
+                    $error = "Terjadi kesalahan: " . mysqli_error($conn);
+                }
             }
         }
     }
@@ -75,12 +81,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <form action="" method="POST">
                 <div class="form-floating mb-3">
-                    <input type="text" name="nama" class="form-control rounded-3 border-light bg-light" id="nama" placeholder="Nama Lengkap" required>
-                    <label for="nama">Nama Lengkap</label>
-                </div>
-                <div class="form-floating mb-3">
                     <input type="text" name="username" class="form-control rounded-3 border-light bg-light" id="username" placeholder="Username" required>
                     <label for="username">Username</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="email" name="email" class="form-control rounded-3 border-light bg-light" id="email" placeholder="Email" required>
+                    <label for="email">Email</label>
                 </div>
                 <div class="form-floating mb-3">
                     <input type="password" name="password" class="form-control rounded-3 border-light bg-light" id="password" placeholder="Password" required>

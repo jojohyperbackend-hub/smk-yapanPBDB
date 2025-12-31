@@ -14,17 +14,18 @@ if (isset($_SESSION['user_id'])) {
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST['username'];
+    $login = $_POST['username']; // Can be username or email
     $password = $_POST['password'];
 
-    $sql = "SELECT * FROM users WHERE username = '$username'";
+    // Check if login is username or email
+    $sql = "SELECT * FROM users WHERE username = '$login' OR email = '$login'";
     $result = mysqli_query($conn, $sql);
 
     if (mysqli_num_rows($result) === 1) {
         $row = mysqli_fetch_assoc($result);
         if ($password === $row['password']) {
             $_SESSION['user_id'] = $row['id'];
-            $_SESSION['nama'] = $row['nama'];
+            $_SESSION['username'] = $row['username'];
             $_SESSION['role'] = $row['role'];
 
             if ($row['role'] == 'admin') {
@@ -37,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $error = "Password salah!";
         }
     } else {
-        $error = "Username tidak ditemukan!";
+        $error = "Username atau email tidak ditemukan!";
     }
 }
 ?>
@@ -75,8 +76,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <form action="" method="POST">
                 <div class="form-floating mb-3">
-                    <input type="text" name="username" class="form-control rounded-3 border-light bg-light" id="username" placeholder="Username" required>
-                    <label for="username">Username</label>
+                    <input type="text" name="username" class="form-control rounded-3 border-light bg-light" id="username" placeholder="Username atau Email" required>
+                    <label for="username">Username atau Email</label>
                 </div>
                 <div class="form-floating mb-4">
                     <input type="password" name="password" class="form-control rounded-3 border-light bg-light" id="password" placeholder="Password" required>

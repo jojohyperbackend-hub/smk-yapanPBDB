@@ -52,7 +52,7 @@ $data = mysqli_fetch_assoc($query);
       <span>SMK PAWYATAN DAHA 3 KEDIRI</span>
     </a>
     <div class="ms-auto d-flex align-items-center">
-        <span class="me-3 d-none d-md-block">Halo, <b><?php echo $_SESSION['nama']; ?></b></span>
+        <span class="me-3 d-none d-md-block">Halo, <b><?php echo $_SESSION['username']; ?></b></span>
         <a href="../auth/logout.php" class="btn btn-outline-danger btn-sm">Logout</a>
     </div>
   </div>

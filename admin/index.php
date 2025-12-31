@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-$query = "SELECT p.*, u.nama, u.username FROM pendaftaran p JOIN users u ON p.user_id = u.id ORDER BY p.id DESC";
+$query = "SELECT p.*, u.username FROM pendaftaran p JOIN users u ON p.user_id = u.id ORDER BY p.id DESC";
 $result = mysqli_query($conn, $query);
 ?>
 <!DOCTYPE html>
@@ -65,7 +65,7 @@ $result = mysqli_query($conn, $query);
                         ?>
                         <tr>
                             <td class="text-center"><?php echo $no++; ?></td>
-                            <td class="fw-bold"><?php echo $row['nama']; ?></td>
+                            <td class="fw-bold"><?php echo $row['nama_lengkap']; ?></td>
                             <td class="text-center"><?php echo $row['nisn']; ?></td>
                             <td><?php echo $row['asal_sekolah']; ?></td>
                             <td class="text-center"><span class="badge bg-secondary"><?php echo $row['jurusan_pilihan']; ?></span></td>
