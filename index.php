@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>PPDB 2025 | SMK Pawyatan Daha 3 Kediri</title>
+    <link rel="shortcut icon" href="assets/img/logo-sekolah.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- CSS -->
@@ -39,7 +40,7 @@
           <a class="nav-link" href="#alur">Alur</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="auth/login.php">Login</a>
+          <!-- <a class="nav-link" href="auth/login.php">Login</a> -->
         </li>
         <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
           <a class="btn btn-primary-custom px-4" href="auth/register.php">Daftar PPDB</a>
