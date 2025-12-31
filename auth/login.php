@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../config.php';
+include '../config/config.php';
 
 if (isset($_SESSION['user_id'])) {
     if ($_SESSION['role'] == 'admin') {
@@ -53,34 +53,48 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body class="auth-bg">
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-5 col-lg-4">
-            <div class="card card-custom p-4">
-                <div class="card-body">
-                    <div class="text-center mb-4">
-                        <img src="../assets/img/logo-sekolah.png" alt="Logo" width="60" class="mb-2">
-                        <h4 class="fw-bold" style="color: var(--primary-color);">Login PPDB</h4>
-                    </div>
+<div class="row g-0 auth-wrapper">
+    <!-- Left Side: Branding -->
+    <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center auth-sidebar text-white p-5">
+        <div class="text-center animate-fade-in-up">
+            <img src="../assets/img/logo-sekolah.png" alt="Logo" width="120" class="mb-4 hover-scale drop-shadow">
+            <h2 class="fw-bold mb-3">Selamat Datang di PPDB</h2>
+            <p class="lead opacity-75">Penerimaan Peserta Didik Baru<br>Tahun Ajaran 2025/2026</p>
+        </div>
+        <div class="auth-shape"></div>
+    </div>
 
-                    <?php if ($error) echo "<div class='alert alert-danger py-2'>$error</div>"; ?>
+    <!-- Right Side: Form -->
+    <div class="col-lg-6 d-flex flex-column align-items-center justify-content-center py-5 px-4 auth-right-panel">
+        <div class="w-100 p-4 p-md-5 auth-form-container animate-fade-in-up" style="max-width: 500px;">
+            <div class="text-center d-lg-none mb-4">
+                <img src="../assets/img/logo-sekolah.png" alt="Logo" width="60" class="mb-2">
+            </div>
 
-                    <form action="" method="POST">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Username</label>
-                            <input type="text" name="username" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Password</label>
-                            <input type="password" name="password" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary-custom w-100 mt-2">Masuk</button>
-                    </form>
+            <?php if ($error) echo "<div class='alert alert-danger py-2 rounded-3 border-0 shadow-sm mb-4'><i class='bi bi-exclamation-circle me-2'></i>$error</div>"; ?>
 
-                    <div class="text-center mt-3">
-                        <a href="register.php" class="text-decoration-none small">Belum punya akun? Daftar dulu</a><br>
-                        <a href="../../index.php" class="text-decoration-none small text-muted">Kembali ke Beranda</a>
-                    </div>
+            <form action="" method="POST">
+                <div class="form-floating mb-3">
+                    <input type="text" name="username" class="form-control rounded-3 border-light bg-light" id="username" placeholder="Username" required>
+                    <label for="username">Username</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <input type="password" name="password" class="form-control rounded-3 border-light bg-light" id="password" placeholder="Password" required>
+                    <label for="password">Password</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary-custom w-100 py-3 rounded-pill shadow fw-bold">
+                    Masuk Sekarang
+                </button>
+            </form>
+
+            <div class="text-center mt-5">
+                <p class="text-muted small mb-2">Belum terdaftar sebagai siswa?</p>
+                <a href="register.php" class="text-decoration-none fw-bold text-primary ls-1">BUAT AKUN BARU</a>
+                <div class="mt-4 border-top pt-3">
+                    <a href="../../index.php" class="text-decoration-none small text-secondary d-inline-flex align-items-center gap-1 hover-scale">
+                        <span>&larr;</span> Kembali ke Beranda
+                    </a>
                 </div>
             </div>
         </div>

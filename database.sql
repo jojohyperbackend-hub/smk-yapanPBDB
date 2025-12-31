@@ -23,6 +23,6 @@ CREATE TABLE IF NOT EXISTS pendaftaran (
 );
 
 -- Default Admin User (username: admin, password: admin123)
--- Hash generated using password_hash('admin123', PASSWORD_DEFAULT)
-INSERT INTO users (nama, username, password, role) VALUES 
+-- Note: In a production environment, use password_hash()!
+INSERT IGNORE INTO users (nama, username, password, role) VALUES 
 ('Administrator', 'admin', 'admin123', 'admin');

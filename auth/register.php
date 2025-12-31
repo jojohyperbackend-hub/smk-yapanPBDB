@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../config.php';
+include '../config/config.php';
 
 if (isset($_SESSION['user_id'])) {
     header("Location: ../siswa/daftar.php");
@@ -47,51 +47,62 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body class="auth-bg">
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="card card-custom p-4">
-                <div class="card-body">
-                    <div class="text-center mb-4">
-                        <img src="../assets/img/logo-sekolah.png" alt="Logo" width="60" class="mb-2">
-                        <h4 class="fw-bold" style="color: var(--primary-color);">Buat Akun Baru</h4>
-                    </div>
+<div class="row g-0 auth-wrapper">
+    <!-- Left Side: Branding -->
+    <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center auth-sidebar text-white p-5">
+        <div class="text-center animate-fade-in-up">
+            <img src="../assets/img/logo-sekolah.png" alt="Logo" width="120" class="mb-4 hover-scale drop-shadow">
+            <h2 class="fw-bold mb-3">Bergabung Bersama Kami</h2>
+            <p class="lead opacity-75">Daftarkan diri Anda sekarang untuk menjadi bagian dari<br>Siswa Baru Tahun Ajaran 2025/2026</p>
+        </div>
+        <div class="auth-shape"></div>
+    </div>
 
-                    <?php if ($error) echo "<div class='alert alert-danger py-2'>$error</div>"; ?>
-                    <?php if ($success): ?>
-                        <div class='alert alert-success py-2'><?php echo $success; ?></div>
-                        <div class="text-center mt-3">
-                            <a href="login.php" class="btn btn-primary-custom">Ke Halaman Login</a>
-                        </div>
-                    <?php else: ?>
+    <!-- Right Side: Form -->
+    <div class="col-lg-6 d-flex flex-column align-items-center justify-content-center py-5 px-4 auth-right-panel">
+        <div class="w-100 p-4 p-md-5 auth-form-container animate-fade-in-up" style="max-width: 500px;">
+            <div class="text-center d-lg-none mb-4">
+                <img src="../assets/img/logo-sekolah.png" alt="Logo" width="60" class="mb-2">
+            </div>
 
-                    <form action="" method="POST">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Nama Lengkap</label>
-                            <input type="text" name="nama" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Username</label>
-                            <input type="text" name="username" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Password</label>
-                            <input type="password" name="password" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Konfirmasi Password</label>
-                            <input type="password" name="confirm_password" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary-custom w-100 mt-2">Daftar</button>
-                    </form>
+            <?php if ($error) echo "<div class='alert alert-danger py-2 rounded-3 border-0 shadow-sm mb-4'>$error</div>"; ?>
+            <?php if ($success): ?>
+                <div class='alert alert-success py-2 rounded-3 border-0 shadow-sm mb-4'><?php echo $success; ?></div>
+                <div class="text-center mt-3">
+                    <a href="login.php" class="btn btn-primary-custom w-100 py-3 rounded-pill shadow fw-bold">Ke Halaman Login</a>
+                </div>
+            <?php else: ?>
 
-                    <div class="text-center mt-3">
-                        <a href="login.php" class="text-decoration-none small">Sudah punya akun? Login</a><br>
-                        <a href="../../index.php" class="text-decoration-none small text-muted">Kembali ke Beranda</a>
-                    </div>
-                    <?php endif; ?>
+            <form action="" method="POST">
+                <div class="form-floating mb-3">
+                    <input type="text" name="nama" class="form-control rounded-3 border-light bg-light" id="nama" placeholder="Nama Lengkap" required>
+                    <label for="nama">Nama Lengkap</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" name="username" class="form-control rounded-3 border-light bg-light" id="username" placeholder="Username" required>
+                    <label for="username">Username</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="password" name="password" class="form-control rounded-3 border-light bg-light" id="password" placeholder="Password" required>
+                    <label for="password">Password</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <input type="password" name="confirm_password" class="form-control rounded-3 border-light bg-light" id="confirm_password" placeholder="Konfirmasi Password" required>
+                    <label for="confirm_password">Konfirmasi Password</label>
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100 py-3 rounded-pill shadow fw-bold">Daftar Sekarang</button>
+            </form>
+
+            <div class="text-center mt-5">
+                <p class="text-muted small mb-2">Sudah punya akun?</p>
+                <a href="login.php" class="text-decoration-none fw-bold text-primary ls-1">LOGIN DISINI</a>
+                <div class="mt-4 border-top pt-3">
+                    <a href="../../index.php" class="text-decoration-none small text-secondary d-inline-flex align-items-center gap-1 hover-scale">
+                        <span>&larr;</span> Kembali ke Beranda
+                    </a>
                 </div>
             </div>
+            <?php endif; ?>
         </div>
     </div>
 </div>
