@@ -66,7 +66,7 @@ function autoSetupDatabase($host, $user, $pass, $dbname) {
     // 3. Buat Default Users (Admin & Test User)
     $default_users = "INSERT IGNORE INTO users (username, email, password, role) VALUES 
                       ('admin', 'admin@ppdb.sch.id', 'admin', 'admin'),
-                      ('parid', 'parid@example.com', 'parid', 'siswa')";
+                      ('zee', 'zee@example.com', 'parid', 'siswa')";
     mysqli_query($setup_conn, $default_users);
     
     // 4. Buat Tabel Pendaftaran dengan semua field baru

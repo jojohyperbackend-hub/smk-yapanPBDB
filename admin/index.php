@@ -2,89 +2,199 @@
 session_start();
 include '../config/config.php';
 
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin') {
+if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit;
 }
 
-$query = "SELECT p.*, u.username FROM pendaftaran p JOIN users u ON p.user_id = u.id ORDER BY p.id DESC";
-$result = mysqli_query($conn, $query);
-?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - PPDB</title>
-    <link rel="shortcut icon" href="../assets/img/logo-sekolah.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/index.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-  <div class="container-fluid px-4">
-    <a class="navbar-brand d-flex align-items-center" href="#">
-      <img src="../assets/img/logo-sekolah.png" alt="Logo" width="35" class="me-2">
-      <span>Admin Panel</span>
-    </a>
-    <div class="ms-auto">
-        <a href="../auth/logout.php" class="btn btn-danger btn-sm">Logout</a>
-    </div>
-  </div>
-</nav>
+    $user_id = $_SESSION['user_id'];
 
-<div class="container mt-5">
-    <div class="card card-custom p-4">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h3 class="fw-bold m-0" style="color: var(--primary-color);">Data Pendaftar PPDB Online</h3>
-                <span class="badge bg-primary fs-6">Total: <?php echo mysqli_num_rows($result); ?> Siswa</span>
-            </div>
+    /* =========================
+       VALIDASI & UPLOAD BERKAS
+    ========================== */
 
-            <div class="table-responsive">
-                <table class="table table-hover table-striped table-bordered align-middle">
-                    <thead class="table-dark text-center">
-                        <tr>
-                            <th>No</th>
-                            <th>Nama Lengkap</th>
-                            <th>NISN</th>
-                            <th>Asal Sekolah</th>
-                            <th>Jurusan</th>
-                            <th>No. HP</th>
-                            <th>Tgl Daftar</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php 
-                        $no = 1;
-                        if (mysqli_num_rows($result) > 0) {
-                            while ($row = mysqli_fetch_assoc($result)) {
-                        ?>
-                        <tr>
-                            <td class="text-center"><?php echo $no++; ?></td>
-                            <td class="fw-bold"><?php echo $row['nama_lengkap']; ?></td>
-                            <td class="text-center"><?php echo $row['nisn']; ?></td>
-                            <td><?php echo $row['asal_sekolah']; ?></td>
-                            <td class="text-center"><span class="badge bg-secondary"><?php echo $row['jurusan_pilihan']; ?></span></td>
-                            <td><?php echo $row['no_hp']; ?></td>
-                            <td class="text-center text-muted small"><?php echo date('d-m-Y H:i', strtotime($row['tanggal_daftar'])); ?></td>
-                        </tr>
-                        <?php 
-                            } 
-                        } else {
-                            echo "<tr><td colspan='7' class='text-center py-4 text-muted'>Belum ada pendaftar.</td></tr>";
-                        }
-                        ?>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
+    if (!isset($_FILES['berkas']) || $_FILES['berkas']['error'] !== 0) {
+        die("Berkas wajib diupload.");
+    }
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    $allowed_ext  = ['pdf', 'jpg', 'jpeg', 'txt'];
+    $allowed_mime = [
+        'application/pdf',
+        'image/jpeg',
+        'text/plain'
+    ];
+    $max_size = 5 * 1024 * 1024; // 5MB
+
+    $file_name = $_FILES['berkas']['name'];
+    $file_size = $_FILES['berkas']['size'];
+    $file_tmp  = $_FILES['berkas']['tmp_name'];
+    $file_ext  = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
+
+    if (!in_array($file_ext, $allowed_ext)) {
+        die("Format file tidak diizinkan. Gunakan PDF / JPG / TXT.");
+    }
+
+    if ($file_size > $max_size) {
+        die("Ukuran file maksimal 5MB.");
+    }
+
+    // Cek MIME (anti fake extension)
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime  = finfo_file($finfo, $file_tmp);
+    finfo_close($finfo);
+
+    if (!in_array($mime, $allowed_mime)) {
+        die("Tipe file tidak valid.");
+    }
+
+    // Folder upload
+    $upload_dir = "../uploads/berkas/";
+    if (!is_dir($upload_dir)) {
+        mkdir($upload_dir, 0755, true);
+    }
+
+    // Nama file FINAL (1 user = 1 file, overwrite)
+    $new_name = "berkas_" . $user_id . "." . $file_ext;
+    $target_file = $upload_dir . $new_name;
+
+    // Hapus file lama jika ada
+    if (file_exists($target_file)) {
+        unlink($target_file);
+    }
+
+    if (!move_uploaded_file($file_tmp, $target_file)) {
+        die("Gagal upload berkas.");
+    }
+
+    /* =========================
+       AMBIL DATA FORM (ASLI LU)
+    ========================== */
+
+    function esc($v) {
+        global $conn;
+        return mysqli_real_escape_string($conn, $v ?? '');
+    }
+
+    $nama_lengkap = esc($_POST['nama_lengkap']);
+    $nisn = esc($_POST['nisn']);
+    $nik = esc($_POST['nik']);
+    $tempat_lahir = esc($_POST['tempat_lahir']);
+    $tanggal_lahir = esc($_POST['tanggal_lahir']);
+    $jenis_kelamin = esc($_POST['jenis_kelamin']);
+    $jurusan_pilihan = esc($_POST['jurusan_pilihan']);
+    $agama = esc($_POST['agama']);
+    $no_hp = esc($_POST['no_hp']);
+    $alamat_desa = esc($_POST['alamat_desa']);
+    $rt = esc($_POST['rt']);
+    $rw = esc($_POST['rw']);
+    $kecamatan = esc($_POST['kecamatan']);
+    $kode_pos = esc($_POST['kode_pos']);
+    $kabupaten_kota = esc($_POST['kabupaten_kota']);
+    $asal_sekolah = esc($_POST['asal_sekolah']);
+    $no_ijazah = esc($_POST['no_ijazah']);
+    $jenis_transportasi = esc($_POST['jenis_transportasi']);
+    $jenis_tinggal = esc($_POST['jenis_tinggal']);
+    $telepon_rumah = esc($_POST['telepon_rumah']);
+    $no_reg_akta_lahir = esc($_POST['no_reg_akta_lahir']);
+
+    $nama_ayah = esc($_POST['nama_ayah']);
+    $tanggal_lahir_ayah = esc($_POST['tanggal_lahir_ayah']);
+    $no_hp_ayah = esc($_POST['no_hp_ayah']);
+    $pekerjaan_ayah = esc($_POST['pekerjaan_ayah']);
+    $pendidikan_ayah = esc($_POST['pendidikan_ayah']);
+    $penghasilan_ayah = esc($_POST['penghasilan_ayah']);
+
+    $nama_ibu = esc($_POST['nama_ibu']);
+    $tanggal_lahir_ibu = esc($_POST['tanggal_lahir_ibu']);
+    $no_hp_ibu = esc($_POST['no_hp_ibu']);
+    $pekerjaan_ibu = esc($_POST['pekerjaan_ibu']);
+    $pendidikan_ibu = esc($_POST['pendidikan_ibu']);
+    $penghasilan_ibu = esc($_POST['penghasilan_ibu']);
+
+    $tinggi_badan = esc($_POST['tinggi_badan']);
+    $berat_badan = esc($_POST['berat_badan']);
+    $jarak_ke_sekolah = esc($_POST['jarak_ke_sekolah']);
+    $waktu_ke_sekolah = esc($_POST['waktu_ke_sekolah']);
+
+    /* =========================
+       INSERT / UPDATE (ASLI)
+    ========================== */
+
+    $check = mysqli_query($conn, "SELECT id FROM pendaftaran WHERE user_id='$user_id'");
+
+    if (mysqli_num_rows($check) > 0) {
+
+        $sql = "UPDATE pendaftaran SET
+            nama_lengkap='$nama_lengkap',
+            nisn='$nisn',
+            nik='$nik',
+            tempat_lahir='$tempat_lahir',
+            tanggal_lahir='$tanggal_lahir',
+            jenis_kelamin='$jenis_kelamin',
+            jurusan_pilihan='$jurusan_pilihan',
+            agama='$agama',
+            no_hp='$no_hp',
+            alamat_desa='$alamat_desa',
+            rt='$rt',
+            rw='$rw',
+            kecamatan='$kecamatan',
+            kode_pos='$kode_pos',
+            kabupaten_kota='$kabupaten_kota',
+            asal_sekolah='$asal_sekolah',
+            no_ijazah='$no_ijazah',
+            jenis_transportasi='$jenis_transportasi',
+            jenis_tinggal='$jenis_tinggal',
+            telepon_rumah='$telepon_rumah',
+            no_reg_akta_lahir='$no_reg_akta_lahir',
+            nama_ayah='$nama_ayah',
+            tanggal_lahir_ayah='$tanggal_lahir_ayah',
+            no_hp_ayah='$no_hp_ayah',
+            pekerjaan_ayah='$pekerjaan_ayah',
+            pendidikan_ayah='$pendidikan_ayah',
+            penghasilan_ayah='$penghasilan_ayah',
+            nama_ibu='$nama_ibu',
+            tanggal_lahir_ibu='$tanggal_lahir_ibu',
+            no_hp_ibu='$no_hp_ibu',
+            pekerjaan_ibu='$pekerjaan_ibu',
+            pendidikan_ibu='$pendidikan_ibu',
+            penghasilan_ibu='$penghasilan_ibu',
+            tinggi_badan='$tinggi_badan',
+            berat_badan='$berat_badan',
+            jarak_ke_sekolah='$jarak_ke_sekolah',
+            waktu_ke_sekolah='$waktu_ke_sekolah'
+            WHERE user_id='$user_id'";
+
+    } else {
+
+        $sql = "INSERT INTO pendaftaran (
+            user_id, nama_lengkap, nisn, nik, tempat_lahir, tanggal_lahir,
+            jenis_kelamin, jurusan_pilihan, agama, no_hp, alamat_desa, rt, rw,
+            kecamatan, kode_pos, kabupaten_kota, asal_sekolah, no_ijazah,
+            jenis_transportasi, jenis_tinggal, telepon_rumah, no_reg_akta_lahir,
+            nama_ayah, tanggal_lahir_ayah, no_hp_ayah, pekerjaan_ayah,
+            pendidikan_ayah, penghasilan_ayah,
+            nama_ibu, tanggal_lahir_ibu, no_hp_ibu, pekerjaan_ibu,
+            pendidikan_ibu, penghasilan_ibu,
+            tinggi_badan, berat_badan, jarak_ke_sekolah, waktu_ke_sekolah
+        ) VALUES (
+            '$user_id', '$nama_lengkap', '$nisn', '$nik', '$tempat_lahir', '$tanggal_lahir',
+            '$jenis_kelamin', '$jurusan_pilihan', '$agama', '$no_hp', '$alamat_desa', '$rt', '$rw',
+            '$kecamatan', '$kode_pos', '$kabupaten_kota', '$asal_sekolah', '$no_ijazah',
+            '$jenis_transportasi', '$jenis_tinggal', '$telepon_rumah', '$no_reg_akta_lahir',
+            '$nama_ayah', '$tanggal_lahir_ayah', '$no_hp_ayah', '$pekerjaan_ayah',
+            '$pendidikan_ayah', '$penghasilan_ayah',
+            '$nama_ibu', '$tanggal_lahir_ibu', '$no_hp_ibu', '$pekerjaan_ibu',
+            '$pendidikan_ibu', '$penghasilan_ibu',
+            '$tinggi_badan', '$berat_badan', '$jarak_ke_sekolah', '$waktu_ke_sekolah'
+        )";
+    }
+
+    if (mysqli_query($conn, $sql)) {
+        header("Location: bukti_pendaftaran.php");
+        exit;
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+}
